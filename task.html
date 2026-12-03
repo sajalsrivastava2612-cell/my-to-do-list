@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <h1><centre>TaskManager</centre></h1>
+            <span id="task-counter">0 tasks remaining</span>
+        </header>
+
+        <form id="todo-form" class="todo-form">
+            <input 
+                type="text" 
+                id="todo-input" 
+                placeholder="daily tasks!!!" 
+                autocomplete="off" 
+                required
+            >
+            <select id="priority-select" aria-label="Task priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+            <button type="submit" id="add-btn">Add task</button>
+        </form>
+
+        <nav class="filter-controls" aria-label="Task filters">
+            <div class="filters">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="active">Active</button>
+                <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <button type="button" id="clear-completed" class="clear-btn">Clear Completed</button>
+        </nav>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        
+        <p id="empty-state" class="empty-state">No tasks yet.</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
